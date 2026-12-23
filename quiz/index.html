@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Go code reading test</title>
+<meta name="claude:search" content="A multiple choice practice test on reading Go code. Each test draws 15 random questions from a pool of 200, from one-line warm-ups to small codebases with concurrency, cache and database bugs, in the style of an AI-assisted coding interview. Hints in plain words, explanations, and a chart of weak topics across all tests. Deep blue page with a progress strip; a quiz or practice exam.">
+<style>@font-face{font-family:"Hanken Grotesk";font-weight:300;src:url(fonts/hanken-grotesk-latin-ext-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:300;src:url(fonts/hanken-grotesk-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";font-weight:400;src:url(fonts/hanken-grotesk-latin-ext-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:400;src:url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";font-weight:600;src:url(fonts/hanken-grotesk-latin-ext-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:600;src:url(fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";font-weight:700;src:url(fonts/hanken-grotesk-latin-ext-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:700;src:url(fonts/hanken-grotesk-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-weight:400;src:url(fonts/jetbrains-mono-latin-ext-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-weight:600;src:url(fonts/jetbrains-mono-latin-ext-600-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:600;src:url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#061a2e;--ink:#fff;--sky:#8fd3ff;--soft:#c3d6e8;--pink:#ff5c8a;--line:#2b4a69}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+main,header{max-width:1240px;margin:auto;padding:20px max(4vw,16px)}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(30px,5vw,46px);font-weight:300;line-height:1.05;margin:0}
+h2{font-size:clamp(21px,2.6vw,27px);line-height:1.25;font-weight:600;margin:0 0 16px;text-wrap:balance}
+#strip{display:flex;gap:4px;width:100%}
+#strip button{flex:1;height:44px;padding:0;border:0;background:none;cursor:pointer}
+#strip i{display:block;height:10px;background:var(--line)}#strip .r i{background:var(--sky)}#strip .w i{background:var(--pink)}#strip .now i{height:22px;outline:2px solid #fff}#strip .gap{margin-left:12px}
+#q{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+#q.solo{grid-template-columns:minmax(0,820px)}
+pre{margin:0;background:var(--deep);padding:18px;font:14.5px/1.6 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;tab-size:3}
+pre+pre{margin-top:10px}.file{color:var(--sky);display:block;margin-bottom:8px}mark{background:#254a70;color:#fff}
+.opts{display:grid;gap:10px}
+button{font:inherit;color:inherit}
+.o{min-height:52px;text-align:left;padding:12px 16px;background:#123556;border:2px solid transparent;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--sky)}.o:disabled{cursor:default;opacity:.6}.o.yes{opacity:1;background:var(--sky);color:#06203a;font-weight:600}.o.no{opacity:1;border-color:var(--pink)}
+.o.idk{background:none;border-color:var(--line);color:var(--soft)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.b{min-height:46px;padding:8px 20px;border:2px solid var(--sky);background:none;cursor:pointer;font-weight:600}.b.go{background:var(--pink);border-color:var(--pink);color:#2b0010}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.plain,.why{background:#fff;color:#0a2540;padding:16px 20px;margin-top:14px}.plain{background:#dff1ff}.plain p,.why p{margin:0 0 8px}.plain p:last-child,.why p:last-child{margin:0}
+.lvl{color:var(--soft);margin:0 0 8px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 92px;gap:14px;align-items:center;margin:12px 0}.bar b{height:26px;background:var(--line);display:block}.bar b i{display:block;height:100%;background:var(--sky)}
+#q.res{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.link{border:0;background:none;color:var(--sky);text-decoration:underline;min-height:44px;cursor:pointer}.miss{list-style:none;padding:0;margin:0}.miss button{width:100%;text-align:left;min-height:48px;padding:10px 14px;background:#123556;border:0;cursor:pointer;font-size:16px}.why span{color:#48617a}.bar.low b i{background:var(--pink)}
+textarea{width:100%;box-sizing:border-box;background:var(--deep);color:var(--ink);border:2px solid var(--sky);padding:10px;font:13px/1.4 "JetBrains Mono",ui-monospace,monospace}
+.big{font-size:clamp(60px,12vw,120px);font-weight:300;line-height:1;margin:10px 0}
+li{margin:6px 0}
+@media(max-width:820px){#q,#q.res{grid-template-columns:minmax(0,1fr)}pre{font-size:13px;padding:14px}}
+@media(max-width:480px){.bar{grid-template-columns:minmax(0,1fr) 92px}.bar b{grid-column:1/-1;grid-row:2}}
+</style></head><body>
+<header><h1>Go code reading test</h1><span><span id="score"></span> <button class="link" data-res>My weak spots</button></span><div id="strip" role="group" aria-label="Questions"></div></header>
+<main><div id="q"></div></main>
+<script src="questions.js"></script>
+<script>{
+const T={go:["Go basics","Read a short Go tour again: slices, maps, pointers, errors and defer. An hour is enough."],conc:["Things happening at once","For any shared data, ask: what if two run this line at the same moment?"],fail:["When things fail","For each outside call, ask: what if it fails, never answers, or succeeds and we don’t hear about it?"],cache:["Caching","For any cache, ask: what is the key, how old may it be, and what is stored on failure?"],db:["Databases","Look for checks and changes in separate steps, and for queries inside loops."],perf:["Speed and size","Ask what happens with 1,000 times the data. Does the work double when the data doubles, or grow fourfold?"],scale:["Many servers","For anything kept in memory, ask: what if there are five copies of this program?"],review:["Checking the AI","Ask for the line that proves the claim, and try the input nobody mentioned."]};
+const KEY="go-reading-2",OLD="go-reading-1",N=15,$=(i)=>document.getElementById(i),by=(id)=>Q.find((q)=>q.id===id);
+const mix=(l)=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
+// log: every answer ever given, newest last: { id, r: right, h: with the hint, t: number of the test }
+let S={v:2,n:0,at:0,ids:[],ord:[],a:{},h:{},log:[],kind:"mix"};
+const good=(x)=>x&&x.v===2&&Array.isArray(x.ids)&&x.ids.every(by)&&Array.isArray(x.log);
+const load=(k)=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const point=(x)=>(x.r?(x.h?.5:1):0);
+/** All answers so far, by topic. */
+const topics=()=>Object.keys(T).map((k)=>{const l=S.log.filter((x)=>by(x.id)?.k===k);return{k,n:l.length,s:l.length?l.reduce((n,x)=>n+point(x),0)/l.length:null}});
+const weak=()=>topics().filter((t)=>t.n>1&&t.s<.7).sort((a,b)=>a.s-b.s||b.n-a.n).slice(0,3);
+const last=(id)=>S.log.findLast((x)=>x.id===id);
+function start(kind){
+	const seen=(q)=>S.log.filter((x)=>x.id===q.id).length;let pick=[];
+	if(kind==="weak"){const w=weak().map((t)=>t.k),miss=(q)=>{const x=last(q.id);return x&&point(x)<1?0:x?2:1};
+		pick=mix(Q.filter((q)=>w.includes(q.k))).sort((a,b)=>miss(a)-miss(b)).slice(0,N);
+		if(pick.length<N)pick.push(...mix(Q.filter((q)=>!pick.includes(q))).sort((a,b)=>miss(a)-miss(b)).slice(0,N-pick.length))}
+	else for(let go=0;go<60&&new Set(pick.map((q)=>q.k)).size<8;go++){pick=[];for(const [l,n] of [[0,3],[1,3],[2,4],[3,5]])pick.push(...mix(Q.filter((q)=>q.l===l)).sort((a,b)=>seen(a)-seen(b)).slice(0,n))} // random, new ones before repeats, and every topic at least once if possible
+	pick.sort((a,b)=>a.l-b.l||a.c.join().localeCompare(b.c.join())); // questions on the same code stay together
+	S={...S,n:S.n+1,at:0,kind,ids:pick.map((q)=>q.id),ord:pick.map(()=>mix([0,1,2,3])),a:{},h:{}};
+}
+{const hot=window.claude?.hot?.data,x=good(hot)?hot:load(KEY);if(good(x))S=x;else{
+	const o=load(OLD);if(o&&o.a&&Object.keys(o.a).length){ // the first version of this page: keep its answers
+		const first=Q.slice(0,N),at=[1,2,3,2,3,0,1,2,3,0,1,3,2,0,1];S={...S,n:1,at:o.at,ids:first.map((q)=>q.id),ord:at.map((p)=>{const w=[1,2,3];w.splice(p,0,0);return w}),a:o.a,h:o.h??{},log:Object.entries(o.a).map(([i,v])=>({id:first[i].id,r:v===0,h:!!o.h?.[i],t:1}))}}
+	else start("mix")}}
+window.claude?.hot?.snapshot?.(()=>S);
+const right=()=>S.ids.filter((_,i)=>S.a[i]===0).length,done=()=>Object.keys(S.a).length;
+function draw(top){
+	try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
+	$("score").textContent=done()?`Test ${S.n}: ${right()} right of ${done()} answered`:`Test ${S.n}: 15 of ${Q.length} questions, nothing to write`;
+	$("strip").innerHTML=S.ids.map((id,i)=>`<button data-go="${i}" class="${S.a[i]===undefined?"":S.a[i]===0?"r":"w"} ${i===S.at?"now":""} ${i&&by(S.ids[i-1]).l!==by(id).l?"gap":""}" aria-label="Question ${i+1}, ${L[by(id).l]}"><i></i></button>`).join("");
+	if(S.at>=N)result();else ask();if(top)scrollTo(0,0);
+}
+function ask(){
+	const i=S.at,q=by(S.ids[i]),a=S.a[i],over=a!==undefined;
+	const opts=`<div class="opts">${S.ord[i].map((n,k)=>`<button class="o ${over&&n===0?"yes":over&&n===a?"no":""}" data-pick="${n}" ${over?"disabled":""}>${k+1}. ${q.o[n]}</button>`).join("")}<button class="o idk ${a===9?"no":""}" data-pick="9" ${over?"disabled":""}>5. I don’t know</button></div>`;
+	const plain=S.h[i]||over?`<div class="plain">${q.p.map((x)=>`<p>${x}</p>`).join("")}</div>`:"";
+	const why=over?`<div class="why" role="status"><p><b>${a===0?"Right.":a===9?"Good to be honest. Here is the answer.":"Not quite."}</b> <span>Topic: ${T[q.k][0]}</span></p>${q.w.map((x)=>`<p>${x}</p>`).join("")}</div>`:"";
+	const btn=`<div class="row">${over?`<button class="b go" data-go="${i+1}">${i+1<N?"Next question":"See the result"}</button>`:S.h[i]?"":`<button class="b" data-hint>${q.c.length?"What does this code say?":"Give me a hint"}</button>`}</div>`;
+	$("q").className=q.c.length?"":"solo";
+	$("q").innerHTML=(q.c.length?`<div>${q.c.map((x)=>`<pre tabindex="0">${x}</pre>`).join("")}${plain}</div>`:"")+`<div><p class="lvl">${L[q.l]}, question ${i+1} of ${N}</p><h2>${q.q}</h2>${opts}${q.c.length?"":plain}${why}${btn}</div>`;
+}
+function result(){
+	const n=right(),w=weak(),few=S.log.length<30,tests=new Set(S.log.map((x)=>x.t)).size,met=new Set(S.log.map((x)=>x.id)).size;
+	const rows=topics().sort((a,b)=>(a.s??2)-(b.s??2)).map((t)=>`<div class="bar ${t.n>1&&t.s<.7?"low":""}"><span>${T[t.k][0]}</span><b><i style="width:${100*(t.s??0)}%"></i></b><span>${t.n?`${Math.round(100*t.s)}% of ${t.n}`:"not met yet"}</span></div>`).join("");
+	const miss=S.ids.map((id,i)=>[by(id),i]).filter(([,i])=>S.a[i]!==undefined&&S.a[i]!==0);
+	$("q").className="res";$("q").innerHTML=`<div><h2>Test ${S.n}</h2><p class="big">${n} / ${N}</p>${done()<N?`<p>${N-done()} not answered yet. Use the strip at the top to go back.</p>`:""}${miss.length?`<h2>Look at these again</h2><ul class="miss">${miss.map(([q,i])=>`<li><button data-go="${i}">${q.q}</button></li>`).join("")}</ul>`:""}</div>
+	<div><h2>${w.length?`Weakest so far: ${w.map((t)=>T[t.k][0].replace(/^[A-Z]/,(x)=>x.toLowerCase())).join(", ")}`:S.log.length?"No clear weak spot so far":"Your topics"}</h2><p class="lvl">All ${S.log.length} answers from ${tests} test${tests===1?"":"s"}. You have met ${met} of ${Q.length} questions. A right answer after a hint counts half.${few?" With so few answers this is an early sign; it gets reliable after two or three tests.":""}</p>${rows}${w.length?`<div class="why">${w.map((t)=>`<p><b>${T[t.k][0]}.</b> ${T[t.k][1]}</p>`).join("")}</div>`:""}
+	<div class="row"><button class="b go" data-new="mix">New random test</button>${w.length?`<button class="b" data-new="weak">Practise weak spots</button>`:""}<button class="b" data-copy>Copy my results</button><button class="b" data-move>Move to another device</button><button class="b" data-wipe>Clear all results</button></div><div id="move" hidden><p>This code holds all your results. Copy it, open the test on the other device, come to this same place, paste it over the code there and press “Use this code”.</p><textarea aria-label="Your results as a code" rows="4" spellcheck="false"></textarea><div class="row"><button class="b go" data-code>Copy the code</button><button class="b" data-use>Use this code</button></div><p role="status"></p></div></div>`;
+}
+document.addEventListener("click",(e)=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,i=S.at;
+	if(d.go!==undefined){S.at=+d.go;draw(true)}
+	else if(d.res!==undefined){S.at=N;draw(true)}
+	else if(d.pick!==undefined&&S.a[i]===undefined){S.a[i]=+d.pick;S.log.push({id:S.ids[i],r:+d.pick===0,h:!!S.h[i],t:S.n});draw();document.querySelector(".why").scrollIntoView({block:"nearest"})}
+	else if(d.hint!==undefined){S.h[i]=1;draw()}
+	else if(d.new){start(d.new);draw(true)}
+	else if(d.move!==undefined){const m=$("move");m.hidden=!m.hidden;m.querySelector("textarea").value=JSON.stringify(S);if(!m.hidden)m.scrollIntoView({block:"nearest"})}
+	else if(d.code!==undefined){const t=document.querySelector("#move textarea");t.select();navigator.clipboard.writeText(t.value).then(()=>b.textContent="Copied",()=>b.textContent="Selected, copy it by hand")}
+	else if(d.use!==undefined){let x=null;try{x=JSON.parse(document.querySelector("#move textarea").value)}catch{}const say=document.querySelector("#move [role=status]");
+		if(!good(x)||x.ids.length!==N||!Array.isArray(x.ord)||!x.a||!x.h||!x.log.every((e)=>by(e?.id)))say.textContent="This is not a complete code from this test. Nothing was changed.";
+		else if(S.log.length&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Replace the results here? Tap again"}
+		else{S={v:2,n:+x.n||1,at:N,ids:x.ids,ord:x.ord.map((o)=>[0,1,2,3].every((n)=>o.includes(n))?o.slice(0,4):[0,1,2,3]),a:x.a,h:x.h,log:x.log,kind:x.kind==="weak"?"weak":"mix"};draw(true)}}
+	else if(d.wipe!==undefined){if(b.dataset.sure){S={v:2,n:0,at:0,ids:[],ord:[],a:{},h:{},log:[]};try{localStorage.removeItem(OLD)}catch{}start("mix");draw(true)}else{b.dataset.sure=1;b.textContent="Really clear? Tap again"}}
+	else if(d.copy!==undefined){const wrong=[...new Set(S.log.map((x)=>x.id))].filter((id)=>point(last(id))<1).map((id)=>`- ${T[by(id).k][0]}: ${by(id).q}`);
+		const t=`Go code reading test, ${S.log.length} answers so far. Latest test: ${right()} / ${N}\n`+topics().filter((t)=>t.n).sort((a,b)=>a.s-b.s).map((t)=>`${T[t.k][0]}: ${Math.round(100*t.s)}% of ${t.n}`).join("\n")+`\n\nMissed, or needed a hint:\n${wrong.join("\n")||"none"}`;navigator.clipboard.writeText(t).then(()=>b.textContent="Copied",()=>b.textContent="Copying was blocked")}
+});
+document.addEventListener("keydown",(e)=>{if(e.metaKey||e.ctrlKey||e.altKey||S.at>=N)return;if(e.key==="Enter"&&S.a[S.at]!==undefined&&!e.target.closest("button")){document.querySelector(".b.go").click();return}const o=document.querySelectorAll(".o:not(:disabled)")[+e.key-1];if(o&&/^[1-5]$/.test(e.key))o.click()});
+draw();
+}</script></body></html>
